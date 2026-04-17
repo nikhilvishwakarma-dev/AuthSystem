@@ -1,0 +1,94 @@
+﻿@model IEnumerable<AuthSystem.Models.SignUp>
+
+@{
+	ViewData["Title"] = "Dashboard";
+	Layout = "~/Views/Shared/_DashBoardLayout.cshtml";
+}
+<style>
+	.dashboard-card {
+		background: #fff;
+		border-radius: 20px;
+		box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+	}
+
+	/* Table Header */
+	.table-header {
+		background: #3b5bdb;
+		color: white;
+	}
+
+		.table-header th {
+			border: none;
+		}
+
+	/* Table Hover */
+	.table tbody tr:hover {
+		background-color: #f5f7ff;
+	}
+
+	/* Buttons */
+	.btn-custom {
+		background: #3b5bdb;
+		color: white;
+		border-radius: 8px;
+	}
+
+		.btn-custom:hover {
+			background: #2f4acb;
+		}
+</style>
+<div class="container mt-4">
+
+	<div class="dashboard-card p-4">
+
+		<div class="d-flex justify-content-between align-items-center mb-3">
+			<h3 class="text-primary fw-bold">User Dashboard</h3>
+
+			
+		</div>
+
+		<table class="table table-hover align-middle">
+			<thead class="table-header">
+				<tr>
+					<th>User Id</th>
+					<th>User Name</th>
+					<th>Email</th>
+					<th>Phone</th>
+					<th>Image</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				@foreach (var item in Model)
+				{
+					<tr>
+						
+						<td>@item.Id</td>
+						<td>@item.UserName</td>
+						<td>@item.Email</td>
+						<td>@item.Phone</td>
+
+						<td>
+							@if (!string.IsNullOrEmpty(item.Img))
+							{
+								<img src="~/images/@item.Img" width="70" height="70" class="rounded-circle" />
+							}
+							else
+							{
+								<img src="~/images/default.png" width="70" height="70" class="rounded-circle" />
+							}
+						</td>
+
+						<td>
+							<a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">View</a>
+							<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+
+	</div>
+
+</div>

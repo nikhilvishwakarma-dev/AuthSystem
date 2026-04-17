@@ -1,0 +1,52 @@
+﻿@model AuthSystem.Models.LoginModel
+@{
+    if (TempData["SuccessLogin"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessLogin"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+@{
+    if (TempData["ErrorLogin"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["ErrorLogin"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+
+
+
+<p class="text-muted">Enter your credentials</p>
+
+<form method="post" >
+
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input asp-for="Email" class="form-control" placeholder="Enter your Email" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input asp-for="Paswd" type="password" class="form-control" placeholder="Enter Password" />
+        </div>
+        <span asp-validation-for="Paswd" class="text-danger small"></span>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <input type="checkbox"> Remember me
+        </div>
+        <a href="/Account/ForgotPassword">Forgot password?</a>
+    </div>
+
+    <input type="submit" value="Login" class="btn btn-custom w-100 mt-3"/>
+
+</form>

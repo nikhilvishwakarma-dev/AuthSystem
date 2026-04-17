@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewData["Title"] = "UserLogin";
+}
+@{
+    if (TempData["Logout"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Logout"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+
+@{
+    if (TempData["LoginFirst"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["LoginFirst"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+
+@{
+    if (TempData["ResetPass"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["ResetPass"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+<h2 class="text-primary fw-bold">User Login</h2>
+
+<partial name="_LoginPartial" />
+<p class="text-center mt-3">
+    New User?
+    <a href="/Account/SignUp">Sign Up</a>
+</p>

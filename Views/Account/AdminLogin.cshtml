@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewData["Title"] = "AdminLogin";
+}
+
+@{
+    if (TempData["Logout"]!= null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Logout"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+	}
+}
+
+@{
+    if (TempData["LoginFirst"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["LoginFirst"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+
+<h2 class="text-primary fw-bold">Admin Login</h2>
+
+<partial name="_LoginPartial" />

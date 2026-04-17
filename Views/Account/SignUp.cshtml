@@ -1,0 +1,92 @@
+﻿@model AuthSystem.Models.SignUp
+
+@{
+    ViewData["Title"] = "SignUp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    if (TempData["Ext_Error"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show">
+            @TempData["Ext_Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+}
+<h2 class="text-primary fw-bold">Student Signup</h2>
+<p class="text-muted">Hey enter your details to create your account</p>
+
+<form method="post" asp-action="SignUp" enctype="multipart/form-data">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- Name -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input asp-for="UserName" class="form-control" placeholder="Enter your Name" />
+        </div>
+        <span asp-validation-for="UserName" class="text-danger small"></span>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input asp-for="Email"  class="form-control" placeholder="Enter your Email" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-phone input-icon"></i>
+            <input asp-for="Phone" class="form-control" placeholder="Enter your Phone" />
+        </div>
+        <span asp-validation-for="Phone" class="text-danger small"></span>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-image input-icon"></i>
+            <input type="file" asp-for="ImageFile" class="form-control" accept="image/*" />
+        </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input asp-for="Paswd" type="password" class="form-control" placeholder="Create Password" />
+        </div>
+        <span asp-validation-for="Paswd" class="text-danger small"></span>
+    </div>
+
+    <!-- Conform Password -->
+    <div class="mb-3">
+        <div class="input-group">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input asp-for="CPaswd" type="password" class="form-control" placeholder="Conform Password" />
+        </div>
+        <span asp-validation-for="CPaswd" class="text-danger small"></span>
+    </div>
+
+    <!-- Button -->
+    <div class="mb-3">
+        <input type="submit" value="Sign Up" class="btn btn-custom w-100" />
+    </div>
+
+    <p class="text-center mt-3">
+        Already have an account?
+        <a href="/Account/UserLogin">Sign in</a>
+    </p>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

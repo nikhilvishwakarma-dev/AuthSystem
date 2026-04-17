@@ -1,0 +1,93 @@
+﻿body {
+    background: linear-gradient(134deg, #6a85f1, #7f9cf5);
+    
+}
+
+/* Card */
+.main-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin-top:50px;
+}
+
+/* Left */
+.left-side {
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .left-side img {
+        width: 80%;
+    }
+
+/* Right */
+.right-side {
+    background: #fff;
+    padding: 40px;
+}
+
+/* Input Group */
+.input-group {
+    position: relative;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding-left: 45px;
+    height: 45px;
+    position: relative;
+    z-index: 1;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+    .form-control:focus {
+        outline: none !important;
+        box-shadow: none !important;
+        border-color: #3b5bdb;
+    }
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 14px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Button */
+.btn-custom {
+    background: #3b5bdb;
+    color: white;
+    border-radius: 10px;
+    height: 45px;
+    font-weight: 500;
+}
+
+    .btn-custom:hover {
+        background: #2f4acb;
+    }
+
+/* Link */
+a {
+    text-decoration: none;
+    font-size: 14px;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+
+
+.text-danger {
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
